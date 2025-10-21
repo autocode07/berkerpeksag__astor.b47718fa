@@ -688,8 +688,7 @@ class SourceGenerator(ExplicitNodeVisitor):
             # bit of ugliness means it is useful to know
             # what the parent operation was...
             node.operand._p_op = node.op
-            sym = get_op_symbol(node.op)
-            self.write(sym, ' ' if sym.isalpha() else '', node.operand)
+            self.write(get_op_symbol(node.op), node.operand)
 
     def visit_Subscript(self, node):
         set_precedence(node, node.slice)
