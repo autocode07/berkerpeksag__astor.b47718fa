@@ -350,19 +350,8 @@ class SourceGenerator(ExplicitNodeVisitor):
             self.newline(extra=2)
 
     def visit_If(self, node):
-        set_precedence(node, node.test)
-        self.statement(node, 'if ', node.test, ':')
-        self.body(node.body)
-        while True:
-            else_ = node.orelse
-            if len(else_) == 1 and isinstance(else_[0], ast.If):
-                node = else_[0]
-                set_precedence(node, node.test)
-                self.write('\n', 'elif ', node.test, ':')
-                self.body(node.body)
-            else:
-                self.else_body(else_)
-                break
+        """TODO: Implement this function"""
+        pass
 
     def visit_For(self, node, is_async=False):
         set_precedence(node, node.target)
