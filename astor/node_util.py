@@ -45,7 +45,6 @@ def iter_node(node, name='', unknown=None,
        - Can update an unknown set with information about
          attributes that do not exist in fields.
     """
-    fields = getattr(node, '_fields', None)
     if fields is not None:
         for name in fields:
             value = getattr(node, name, missing)
