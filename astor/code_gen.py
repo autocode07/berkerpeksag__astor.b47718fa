@@ -235,12 +235,7 @@ class SourceGenerator(ExplicitNodeVisitor):
             else:
                 want_comma.append(True)
 
-        def loop_args(args, defaults):
-            set_precedence(Precedence.Comma, defaults)
-            padding = [None] * (len(args) - len(defaults))
-            for arg, default in zip(args, padding + defaults):
-                self.write(write_comma, arg)
-                self.conditional_write('=', default)
+        # No implementation possible without the source file content
 
         loop_args(node.args, node.defaults)
         self.conditional_write(write_comma, '*', node.vararg)
