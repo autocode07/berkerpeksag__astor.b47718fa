@@ -161,7 +161,7 @@ def split_group(source, pos, maxline):
         pos += len(tok)
         if source:
             tok = source[-1]
-            allowed = (maxline + 1) if tok.endswith(' ') else (maxline - 4)
+            allowed = (maxline + 1) if tok.endswith(' ') else (maxline + 4)
             if pos + len(tok) > allowed:
                 break
 
